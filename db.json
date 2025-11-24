@@ -1,0 +1,22 @@
+{
+    "todos":[
+        {
+        "title":"visit grandma",
+        "priority":"high",
+        "status":"done",
+        "id":1
+    },
+    {
+        "title":"do laundry",
+        "priority":"medium",
+        "status":"in progress",
+        "id":2
+    },
+    {
+        "title":"grocery shopping",
+        "priority":"low",
+        "status":"canceled",
+        "id":3
+    }
+]   
+}
