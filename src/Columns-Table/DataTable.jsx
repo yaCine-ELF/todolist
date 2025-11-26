@@ -27,13 +27,19 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react"
+import { useTodos } from "@/Provider"
+import { columns } from "./columns"
 
-export function DataTable({ columns, data,onDelete}) {
+export function DataTable() {
+    const { data, startEditing, deleteTodo } = useTodos()
   const [sorting, setSorting] = useState([])
   const [columnFilters, setColumnFilters] = useState([])
   const table = useReactTable({
     data,
-    columns:columns(onDelete),
+    columns:columns({
+      onEdit: startEditing,
+      onDelete: deleteTodo,
+    }),
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     onSortingChange: setSorting,

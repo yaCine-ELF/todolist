@@ -7,6 +7,7 @@ import { columns } from './Columns-Table/columns'
 import { tasks } from './tasks'
 import { Form } from './Form/Form'
 import { Toaster } from "@/components/ui/sonner"
+import { TodoProvider } from './Provider'
 function App() {
 
   const [data, setData] = useState([...tasks])
@@ -21,11 +22,12 @@ function App() {
   return (
     <>
       <Toaster />
+      <TodoProvider>
       <div className="container h-full mx-auto p-20 grid h-48 grid-cols-2 place-content-stretch gap-2">
-      {/* <h1 className="text-3xl font-bold ">Todo List</h1> */}
-      <Form onAddTodo={addTodo}/>
-      <DataTable columns={columns} data={data} onDelete={deleteTodo}/> 
-    </div>
+      <Form/>
+      <DataTable/> 
+      </div>
+      </TodoProvider>
     </>
 
   )

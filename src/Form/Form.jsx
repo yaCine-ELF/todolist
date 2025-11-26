@@ -16,11 +16,18 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
-// import { useToast } from "@/components/ui/use-toast"
-import { toast } from "sonner"
+import { useTodos } from "@/Provider"
+import { useEffect } from "react"
 
-export function Form({ onAddTodo }) {
-    // const { toast } = useToast()
+export function Form() {
+
+
+    const {
+        addTodo,
+        updateTodo,
+        editingTask,
+        stopEditing,
+    } = useTodos()
 
     const {
         register,
@@ -31,14 +38,28 @@ export function Form({ onAddTodo }) {
         formState: { errors },
     } = useForm()
 
+    // const onSubmit = (data) => {
+    //     console.log(data)
+    //     onAddTodo(data)
+    //       toast.success("Todo added successfully!")
+    //     reset()
+    // }
+
+
+    useEffect(() => {
+        if (editingTask) reset(editingTask)
+        else reset({ title: "", status: "", priority: "" })
+    }, [editingTask, reset])
+
     const onSubmit = (data) => {
-        console.log(data)
-        onAddTodo(data)
-          toast.success("Todo added successfully!")
+        if (editingTask) {
+            updateTodo({ id: editingTask.id, ...data })
+            stopEditing()
+        } else {
+            addTodo(data)
+        }
         reset()
     }
-    // console.log(watch("title"))
-
     return (
         <Card className="w-full max-w-sm mt-10">
             <CardContent>
@@ -62,6 +83,7 @@ export function Form({ onAddTodo }) {
                                     <Select
                                         onValueChange={field.onChange}
                                         defaultValue={field.value}
+                                        value={field.value}
                                     >
                                         <SelectTrigger className="w-[180px]">
                                             <SelectValue placeholder="Select status" />
@@ -89,6 +111,7 @@ export function Form({ onAddTodo }) {
                                     <Select
                                         onValueChange={field.onChange}
                                         defaultValue={field.value}
+                                        value={field.value}
                                     >
                                         <SelectTrigger className="w-[180px]">
                                             <SelectValue placeholder="Select priority" />
@@ -109,9 +132,9 @@ export function Form({ onAddTodo }) {
 
                         </div>
                     </div>
-                <Button  type="submit" className="w-full mt-10">
-                    Add
-                </Button>
+                    <Button type="submit" className="w-full mt-10">
+{                        editingTask ? "Update Task" : "Add Task"
+}                    </Button>
                 </form>
             </CardContent>
             <CardFooter className="flex-col gap-2">

@@ -1,8 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { ArrowUpDown } from "lucide-react"
-import { toast } from "sonner"
 
-export const columns  =(onDelete) =>[
+export const columns  =({ onEdit, onDelete }) =>[
   {
     accessorKey: "title",
     header: ({ column }) => {
@@ -32,13 +31,11 @@ export const columns  =(onDelete) =>[
       const task = row.original
       return (
         <div className="flex flex-wrap items-center gap-2 md:flex-row">
-          {/* <Button variant="outline" onClick={() => {console.log(task.id)
-            onEdit(task.id)
-            // toast.success("Task edited successfully!")
-          }}>edit</Button> */}
+          <Button variant="outline" onClick={() => {console.log(task.id)
+            onEdit(task)
+          }}>edit</Button>
           <Button variant="destructive" onClick={() => {
             onDelete(task.id)
-            toast.success("Task deleted successfully!")
           }
 
           }>delete</Button>
