@@ -10,7 +10,6 @@ export const TodoProvider = ({ children }) => {
 
   const addTodo = (task) => {
     setTodos(prev => [...prev, { id: todos.length+1, ...task }])
-    setEditingTask(null) // Reset editing state after adding
     toast.success("Task added successfully!")
   }
 
